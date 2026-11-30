@@ -1,0 +1,5 @@
+{
+  "_note": "Illustrative DED process windows for the preliminary sweep. Absorption efficiency eta is the fraction of nominal power entering the part. Replace with the partner's machine windows once known.",
+  "laser_wire": {"power_W": [1000, 4000], "speed_mm_s": [2, 10], "eta": 0.35},
+  "wire_arc":   {"power_W": [2000, 6000], "speed_mm_s": [3, 10], "eta": 0.75}
+}

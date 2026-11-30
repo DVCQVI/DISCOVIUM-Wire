@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "discovium-wire"
+version = "0.1.0"
+description = "DISCOVIUM wire-feedstock arm: wire lot -> melt pool -> passport -> active-learning qualification"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "pandas", "scikit-learn", "matplotlib"]
+
+[project.optional-dependencies]
+calphad = ["pycalphad>=0.11"]
+dev = ["pytest", "nbformat", "nbconvert", "ipykernel"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
