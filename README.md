@@ -64,8 +64,8 @@ Notebooks, in order: `00_environment_check`, `01_wire_lot_passports`,
 - **No Ti CALPHAD database.** No open, ready-to-use Ti-Al-V(-O) TDB was found
   (published assessments give partial parameter tables only). The practical route
   is a partner's Thermo-Calc TCTI license; set `DISCOVIUM_WIRE_TDB` once a TDB is
-  exported. Until then all lots share nominal liquidus/solidus.
-- **Real tensile data: seed only.** `data/ti64_ded_tensile_seed.csv` holds 5 rows
+  exported. NIMS CPDDB offers assessed binary TDBs (Al-Ti, Ti-V, Al-V among 500+ systems) free after MatNavi registration (doi:10.48505/NIMS.3060; redistribution not allowed, so keep TDBs out of git). Until then all lots share nominal liquidus/solidus.
+- **Real tensile data: seed only.** `data/ti64_ded_tensile_seed.csv` holds 29 rows from 10 sources (13 with yield, power and speed together); it started at 5 rows
   transcribed from three open-access papers, each with its source. Few papers
   report yield strength together with power and travel speed per coupon, so the
   replay cannot run on real data yet. See `docs/DATA_CURATION.md` for the plan.
