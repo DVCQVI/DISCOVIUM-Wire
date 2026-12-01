@@ -50,22 +50,27 @@ Notebooks, in order: `00_environment_check`, `01_wire_lot_passports`,
 5. The CALPHAD layer fails closed with no database, and reproduces a reference
    binary (Mg-5Al) when given one.
 
-## Status (30 November 2026)
+## Status (1 December 2026)
 
-- **Works:** lots, descriptors, melt-pool maps, passports, replay machinery, tests, notebooks.
-- **No Ti CALPHAD database yet.** Until `DISCOVIUM_WIRE_TDB` points at one, all
-  lots share nominal liquidus/solidus, so lot-to-lot differences show up only in
-  the descriptors. Passports say so. Getting a Ti-Al-V-O(-Fe) database
-  (partner's Thermo-Calc, or a published TDB) is the first decision.
-- **No real tensile data yet.** The replay runs on clearly labelled SYNTHETIC data.
-  Compiling published DED Ti-6Al-4V tensile results into
-  `data/tensile_template.csv` format is the main data task (see `docs/DATA_CURATION.md`).
-- **Known issue, GP lower bound under-covers.** On synthetic data the GP estimator
-  is much more accurate than the CMH-17 route but is conservative in only about
-  60 to 90% of repeats, below the nominal 95%, and worst when the GP picks the
-  coupons. Calibrating it (hyperparameter uncertainty, conformal or
-  jackknife correction) must be done before any "fewer coupons" claim is made.
-- Physical property values in `data/` are representative and marked VERIFY.
+- **Works:** lots, descriptors, melt-pool maps, passports, calibrated replay, tests, notebooks.
+- **GP lower bound calibrated.** The raw GP bound was conservative in only 65 to
+  93% of repeats. The calibrated estimator (`active_gp_np`: leave-one-out spread
+  inflation plus resampled residual noise) reaches 97 to 100% on normal scatter
+  and 86 to 94% on skewed scatter, where the CMH-17 normal method itself reaches
+  only 90 to 94%. It matches the accuracy CMH-17 has at 30 coupons with about 20.
+  These numbers are from **synthetic data** (200 repeats, two data shapes, see
+  `docs/METHODS.md`). They show the method works; they are not evidence about
+  real wire.
+- **No Ti CALPHAD database.** No open, ready-to-use Ti-Al-V(-O) TDB was found
+  (published assessments give partial parameter tables only). The practical route
+  is a partner's Thermo-Calc TCTI license; set `DISCOVIUM_WIRE_TDB` once a TDB is
+  exported. Until then all lots share nominal liquidus/solidus.
+- **Real tensile data: seed only.** `data/ti64_ded_tensile_seed.csv` holds 5 rows
+  transcribed from three open-access papers, each with its source. Few papers
+  report yield strength together with power and travel speed per coupon, so the
+  replay cannot run on real data yet. See `docs/DATA_CURATION.md` for the plan.
+- ERTi-5 limits checked against a published source; ERTi-23 and the
+  thermophysical values in `data/` are still marked VERIFY.
 
 ## Layout
 

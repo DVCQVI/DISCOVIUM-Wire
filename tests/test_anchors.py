@@ -94,3 +94,22 @@ def test_thermo_on_reference_binary():
     assert r["status"] == "ok"
     assert 880 <= r["T_liquidus_K"] <= 910      # Mg-5Al liquidus ~ 893 K
     assert 815 <= r["T_solidus_K"] <= 865       # equilibrium solidus ~ 840 K
+
+
+# 7. Closed-form GP leave-one-out residuals equal brute-force refits (the calibration rests on this)
+def test_gp_loo_closed_form_matches_brute_force():
+    from sklearn.preprocessing import StandardScaler
+    from discovium_wire.replay import _fit_gp, loo_residuals
+    from discovium_wire.synthetic import make_dataset
+    df = make_dataset(20, seed=3)
+    X = StandardScaler().fit_transform(df[["power_W", "speed_mm_s", "O_eq", "Al_eq"]])
+    y = df.yield_MPa.to_numpy()
+    gp = _fit_gp(X, y, 0)
+    K = gp.kernel_(X)
+    ys = (y - gp._y_train_mean) / gp._y_train_std
+    brute = []
+    for i in range(len(y)):
+        m = np.arange(len(y)) != i
+        mu = K[m, i] @ np.linalg.solve(K[np.ix_(m, m)], ys[m])
+        brute.append((ys[i] - mu) * gp._y_train_std)
+    assert np.allclose(loo_residuals(gp, X, y), brute, rtol=1e-6, atol=1e-6)

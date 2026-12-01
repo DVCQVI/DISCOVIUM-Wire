@@ -24,5 +24,5 @@ def test_replay_runs_small():
     df = make_dataset(n=60, seed=1)
     res = run_replay(df, ["power_W", "speed_mm_s", "O_eq", "Al_eq"], n_init=5, n_max=8, n_repeats=1)
     curve, hit = summarise(res)
-    assert set(res.strategy) == {"random_cmh17", "random_gp", "active_gp"}
-    assert len(curve) == 3 * 4
+    assert set(res.strategy) == {"random_cmh17", "active_gp", "random_gp_np", "active_gp_np"}
+    assert len(curve) == 4 * 4
