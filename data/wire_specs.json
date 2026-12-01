@@ -1,0 +1,17 @@
+{
+  "_note": "Composition limits in wt%. VERIFY against the current editions of AWS A5.16 and AMS 4954/4956 before quoting in a proposal. 'max' only means no lower bound is specified. Ti is balance.",
+  "ERTi-5": {
+    "description": "Ti-6Al-4V filler wire (AWS A5.16 ERTi-5)",
+    "limits": {
+      "Al": [5.50, 6.75], "V": [3.50, 4.50], "Fe": [0.0, 0.22],
+      "O": [0.12, 0.20], "C": [0.0, 0.05], "N": [0.0, 0.03], "H": [0.0, 0.015]
+    }
+  },
+  "ERTi-23": {
+    "description": "Ti-6Al-4V ELI filler wire (AWS A5.16 ERTi-23)",
+    "limits": {
+      "Al": [5.50, 6.50], "V": [3.50, 4.50], "Fe": [0.0, 0.12],
+      "O": [0.03, 0.11], "C": [0.0, 0.03], "N": [0.0, 0.012], "H": [0.0, 0.005]
+    }
+  }
+}

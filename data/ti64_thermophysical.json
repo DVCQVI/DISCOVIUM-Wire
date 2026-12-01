@@ -1,0 +1,9 @@
+{
+  "_note": "Representative high-temperature values for Ti-6Al-4V used by the analytical melt-pool model. Single temperature-averaged numbers: the Rosenthal solution needs constant properties. Source family: Mills, Recommended Values of Thermophysical Properties for Selected Commercial Alloys (2002). VERIFY and replace with CALPHAD/measured values for the proposal; record the source here when you do.",
+  "T_liquidus_K": 1928.0,
+  "T_solidus_K": 1878.0,
+  "conductivity_W_mK": 25.0,
+  "density_kg_m3": 4000.0,
+  "heat_capacity_J_kgK": 750.0,
+  "T_preheat_K": 298.0
+}

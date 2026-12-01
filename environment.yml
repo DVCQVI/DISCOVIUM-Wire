@@ -1,0 +1,19 @@
+# conda-forge only: pip wheels for compiled packages fail on voltar's old glibc.
+name: discovium-wire
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - pandas
+  - scikit-learn
+  - matplotlib
+  - pycalphad
+  - jupyterlab
+  - ipykernel
+  - nbformat
+  - nbconvert
+  - pytest
+  - pip
+  - pip:
+      - -e .
