@@ -1,0 +1,100 @@
+{
+  "passport_version": "0.1",
+  "lot_id": "ERTi-5-L08",
+  "spec": "ERTi-5",
+  "chemistry_wt_pct": {
+    "Al": 6.463649351929156,
+    "V": 3.9016127115639145,
+    "Fe": 0.07591734031769382,
+    "O": 0.16123515769189298,
+    "C": 0.024633949782467537,
+    "N": 0.006239561022953774,
+    "H": 0.009093225999572177
+  },
+  "spec_compliant": true,
+  "spec_issues": [],
+  "descriptors": {
+    "Al_eq": 8.447131647131837,
+    "Mo_eq": 2.8342408036691347,
+    "O_eq": 0.19021902609205377,
+    "beta_transus_C": 991.0067686844613
+  },
+  "calphad": {
+    "status": "not_computed",
+    "reason": "no TDB database configured"
+  },
+  "melt_pool_property_source": "nominal Ti-6Al-4V (data/ti64_thermophysical.json)",
+  "process_windows": {
+    "laser_wire": {
+      "window": {
+        "power_W": [
+          1000,
+          4000
+        ],
+        "speed_mm_s": [
+          2,
+          10
+        ],
+        "eta": 0.35
+      },
+      "G_K_per_m": [
+        298103.4829043829,
+        1192413.9316175317
+      ],
+      "cooling_rate_K_per_s": [
+        596.2069658087659,
+        11924.139316175317
+      ],
+      "G_over_R_Ks_per_m2": [
+        29810348.29043829,
+        596206965.8087659
+      ],
+      "pool_length_mm": [
+        2.0036810858045215,
+        8.263339034432875
+      ]
+    },
+    "wire_arc": {
+      "window": {
+        "power_W": [
+          2000,
+          6000
+        ],
+        "speed_mm_s": [
+          3,
+          10
+        ],
+        "eta": 0.75
+      },
+      "G_K_per_m": [
+        92743.30579247468,
+        278229.917377424
+      ],
+      "cooling_rate_K_per_s": [
+        278.22991737742404,
+        2782.2991737742404
+      ],
+      "G_over_R_Ks_per_m2": [
+        9274330.579247467,
+        92743305.79247467
+      ],
+      "pool_length_mm": [
+        7.130915827164703,
+        21.641524605263474
+      ]
+    }
+  },
+  "strength_prediction": {
+    "status": "not_computed",
+    "reason": "no surrogate trained on real tensile data yet"
+  },
+  "provenance": {
+    "package": "discovium-wire 0.1.0",
+    "git": "54c6cc8",
+    "generated_utc": "2026-12-01T03:57:45+00:00",
+    "models": [
+      "empirical descriptors (descriptors.py)",
+      "Rosenthal point-source melt pool (meltpool.py)"
+    ]
+  }
+}
