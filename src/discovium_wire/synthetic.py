@@ -14,7 +14,11 @@ from .meltpool import solidification
 from .paths import load_json
 
 
-def make_dataset(n=300, seed=0):
+def make_dataset(n=300, seed=0, form="linear"):
+    """form='linear': additive model with normal noise.
+    form='alt': control with a different shape (O x cooling-rate interaction,
+    saturation, skewed lower-tail noise), so a calibration tuned on one form can
+    be checked on another."""
     rng = np.random.default_rng(seed)
     props = load_json("ti64_thermophysical.json")
     windows = load_json("process_windows.json")
@@ -30,7 +34,14 @@ def make_dataset(n=300, seed=0):
         cr = solidification(P, vmm / 1000, w["eta"], props)["cooling_rate_K_per_s"]
         oeq = oxygen_equivalent(chem)
         sd = 22.0 if proc == "laser_wire" else 32.0
-        ys = 640 + 900 * oeq + 30 * np.log10(cr) + rng.normal(0, sd)
+        if form == "linear":
+            ys = 640 + 900 * oeq + 30 * np.log10(cr) + rng.normal(0, sd)
+        elif form == "alt":
+            lc = np.log10(cr)
+            ys = (700 + 1400 * oeq * (1 - np.exp(-lc / 2.5)) + 15 * lc
+                  - rng.gamma(2.0, sd / 1.4) + sd * 1.4)  # skewed: long lower tail
+        else:
+            raise ValueError(form)
         rows.append({"process": proc, "power_W": P, "speed_mm_s": vmm, "lot_id": lot["lot_id"],
                      **chem, "O_eq": oeq, "Al_eq": al_equivalent(chem),
                      "log10_cooling_rate": np.log10(cr), "yield_MPa": ys, "synthetic": True})
