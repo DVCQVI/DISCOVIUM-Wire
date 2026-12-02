@@ -42,12 +42,40 @@ jupyter lab --no-browser --port 8890 --notebook-dir /storage/users/DQV/wire/DISC
 ```
 
 ```bash
-# on the laptop: chain two tunnels
-ssh -L 8890:localhost:8890 DQV@orthus.nic.uoregon.edu -t ssh -L 8890:localhost:8890 voltar
+# on the laptop: chain two tunnels (orthus side uses 18890 to avoid clashes)
+ssh -L 8890:localhost:18890 DQV@orthus.nic.uoregon.edu -t ssh -L 18890:localhost:8890 voltar
 ```
 
 Open the `http://localhost:8890/lab?token=...` URL that Jupyter printed. Shut
 JupyterLab down (`tmux kill-session -t jl`) when you finish for the day.
+Lost the link? `jupyter server list` on voltar prints it again.
+
+## The run, publish, pull loop (use this every time)
+
+Results never live inside notebook files. Run notebooks headless, push
+`outputs/` to a results branch, and keep `main` clean so `git pull` always works.
+
+```bash
+cd /storage/users/DQV/wire/DISCOVIUM-Wire
+conda activate /storage/users/DQV/wire/env
+git checkout main && git pull                    # 1. latest code
+bash scripts/run_notebooks.sh                    # 2. all notebooks (or: ... run_notebooks.sh 02)
+bash scripts/publish_results.sh "what you ran"   # 3. outputs/ -> new results-<date>-<commit> branch
+```
+
+`run_notebooks.sh` writes executed copies to `outputs/executed/` and leaves the
+tracked notebooks untouched. `publish_results.sh` refuses to run if tracked
+files have local changes, records the host and source commit in the commit
+message, pushes, and switches back to your branch.
+
+If you ran a notebook interactively in JupyterLab and `git pull` complains that
+a notebook "would be overwritten", strip the outputs and pull again:
+
+```bash
+python scripts/strip_notebooks.py && git pull
+```
+
+CI fails if a notebook with outputs is committed (`tests/test_notebooks_clean.py`).
 
 ## Batch runs
 
