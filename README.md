@@ -35,7 +35,10 @@ python -m discovium_wire.cli replay                # SYNTHETIC until real data e
 ```
 
 Notebooks, in order: `00_environment_check`, `01_wire_lot_passports`,
-`02_active_learning_replay`.
+`02_active_learning_replay`. Run them headless with `bash scripts/run_notebooks.sh`
+and push results with `bash scripts/publish_results.sh "note"`; see
+[`docs/CLUSTER.md`](docs/CLUSTER.md#the-run-publish-pull-loop-use-this-every-time)
+and [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Validation anchors
 
@@ -78,7 +81,9 @@ Notebooks, in order: `00_environment_check`, `01_wire_lot_passports`,
 src/discovium_wire/   package
 data/                 spec windows, thermophysical properties, process windows, data template
 notebooks/            00 env check, 01 passports, 02 replay
-scripts/              polite_submit.py (yields to other users), sweep_array.sbatch
+scripts/              polite_submit.py (yields to other users), sweep_array.sbatch,
+                      run_notebooks.sh, publish_results.sh, strip_notebooks.py
 tests/                validation anchors + smoke tests
 docs/                 METHODS, CLUSTER, DATA_CURATION
+CONTRIBUTING.md       how work is organized: branches, PRs, results, data
 ```
