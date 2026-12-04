@@ -72,3 +72,27 @@ Median absolute error (MPa) at 20 coupons: calibrated active 20.6 / 21.5;
 CMH-17 needs 30 coupons for 24.2 / 20.1. Calibration costs accuracy relative to
 the raw GP (which was wrong too often to use). On real data, coverage must be
 re-measured; with skewed scatter both methods sit slightly under 95%.
+
+## Rerun with the merged code (4 December 2026)
+
+`scripts/replay_study.py --repeats 200` on the code merged in PR #2 (both
+shapes, 200 repeats each, 4 workers, 14 minutes). This rerun supersedes the
+1 December table for quoting. Results branch: `results-dec4-replay200`.
+
+| coupons | CMH-17 conservative (normal / skewed) | calibrated active conservative (normal / skewed) | CMH-17 median error, MPa | calibrated active median error, MPa |
+|---|---|---|---|---|
+| 10 | 0.98 / 0.96 | 0.96 / 0.92 | 46.9 / 50.6 | 36.3 / 37.9 |
+| 20 | 0.99 / 0.96 | 0.98 / 0.97 | 30.5 / 33.1 | 23.1 / 29.7 |
+| 30 | 0.99 / 0.96 | 0.99 / 0.99 | 23.4 / 25.0 | 19.5 / 26.3 |
+| 40 | 0.98 / 0.98 | 1.00 / 1.00 | 20.2 / 21.9 | 17.6 / 23.2 |
+
+Coupons to reach a conservative estimate within 3% of the true 10th
+percentile, conservative in at least 95% of repeats: normal scatter,
+calibrated active 18 vs CMH-17 25; skewed scatter, 26 vs 26.
+
+Reading: on normal scatter the calibrated active method matches CMH-17's
+30-coupon accuracy with about 20 coupons. On the skewed control shape it is
+more accurate only below about 20 coupons and under-covers (0.89 to 0.93)
+below 15 coupons; beyond 25 coupons the two methods are equivalent. Claims
+of coupon savings should therefore be tied to the scatter shape, which the
+Phase I baseline will measure.
