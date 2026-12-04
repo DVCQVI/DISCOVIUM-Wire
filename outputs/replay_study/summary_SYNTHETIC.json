@@ -1,0 +1,110 @@
+{
+  "data": "SYNTHETIC",
+  "repeats": 200,
+  "n_max": 40,
+  "minutes": 14.0,
+  "forms": {
+    "alt": {
+      "coupons_to_target_3pct_95cov": {
+        "active_gp": 37,
+        "active_gp_np": 26,
+        "random_cmh17": 26,
+        "random_gp_np": 28
+      },
+      "truth_p10_MPa": 898.9233974682933,
+      "at": {
+        "10": {
+          "('median_abs_err', 'active_gp')": 14.278,
+          "('median_abs_err', 'active_gp_np')": 37.889,
+          "('median_abs_err', 'random_cmh17')": 50.63,
+          "('median_abs_err', 'random_gp_np')": 50.748,
+          "('frac_conservative', 'active_gp')": 0.7,
+          "('frac_conservative', 'active_gp_np')": 0.92,
+          "('frac_conservative', 'random_cmh17')": 0.955,
+          "('frac_conservative', 'random_gp_np')": 0.935
+        },
+        "20": {
+          "('median_abs_err', 'active_gp')": 13.588,
+          "('median_abs_err', 'active_gp_np')": 29.712,
+          "('median_abs_err', 'random_cmh17')": 33.068,
+          "('median_abs_err', 'random_gp_np')": 33.239,
+          "('frac_conservative', 'active_gp')": 0.865,
+          "('frac_conservative', 'active_gp_np')": 0.965,
+          "('frac_conservative', 'random_cmh17')": 0.96,
+          "('frac_conservative', 'random_gp_np')": 0.945
+        },
+        "30": {
+          "('median_abs_err', 'active_gp')": 13.39,
+          "('median_abs_err', 'active_gp_np')": 26.333,
+          "('median_abs_err', 'random_cmh17')": 24.994,
+          "('median_abs_err', 'random_gp_np')": 24.894,
+          "('frac_conservative', 'active_gp')": 0.885,
+          "('frac_conservative', 'active_gp_np')": 0.99,
+          "('frac_conservative', 'random_cmh17')": 0.96,
+          "('frac_conservative', 'random_gp_np')": 0.955
+        },
+        "40": {
+          "('median_abs_err', 'active_gp')": 12.865,
+          "('median_abs_err', 'active_gp_np')": 23.177,
+          "('median_abs_err', 'random_cmh17')": 21.945,
+          "('median_abs_err', 'random_gp_np')": 20.882,
+          "('frac_conservative', 'active_gp')": 0.955,
+          "('frac_conservative', 'active_gp_np')": 1.0,
+          "('frac_conservative', 'random_cmh17')": 0.98,
+          "('frac_conservative', 'random_gp_np')": 0.975
+        }
+      }
+    },
+    "linear": {
+      "coupons_to_target_3pct_95cov": {
+        "active_gp": null,
+        "active_gp_np": 18,
+        "random_cmh17": 25,
+        "random_gp_np": 33
+      },
+      "truth_p10_MPa": 862.6576328357062,
+      "at": {
+        "10": {
+          "('median_abs_err', 'active_gp')": 14.136,
+          "('median_abs_err', 'active_gp_np')": 36.268,
+          "('median_abs_err', 'random_cmh17')": 46.943,
+          "('median_abs_err', 'random_gp_np')": 57.754,
+          "('frac_conservative', 'active_gp')": 0.79,
+          "('frac_conservative', 'active_gp_np')": 0.96,
+          "('frac_conservative', 'random_cmh17')": 0.98,
+          "('frac_conservative', 'random_gp_np')": 0.96
+        },
+        "20": {
+          "('median_abs_err', 'active_gp')": 9.263,
+          "('median_abs_err', 'active_gp_np')": 23.089,
+          "('median_abs_err', 'random_cmh17')": 30.545,
+          "('median_abs_err', 'random_gp_np')": 35.286,
+          "('frac_conservative', 'active_gp')": 0.84,
+          "('frac_conservative', 'active_gp_np')": 0.98,
+          "('frac_conservative', 'random_cmh17')": 0.985,
+          "('frac_conservative', 'random_gp_np')": 0.985
+        },
+        "30": {
+          "('median_abs_err', 'active_gp')": 8.339,
+          "('median_abs_err', 'active_gp_np')": 19.49,
+          "('median_abs_err', 'random_cmh17')": 23.445,
+          "('median_abs_err', 'random_gp_np')": 26.966,
+          "('frac_conservative', 'active_gp')": 0.915,
+          "('frac_conservative', 'active_gp_np')": 0.985,
+          "('frac_conservative', 'random_cmh17')": 0.99,
+          "('frac_conservative', 'random_gp_np')": 0.985
+        },
+        "40": {
+          "('median_abs_err', 'active_gp')": 8.499,
+          "('median_abs_err', 'active_gp_np')": 17.622,
+          "('median_abs_err', 'random_cmh17')": 20.232,
+          "('median_abs_err', 'random_gp_np')": 22.002,
+          "('frac_conservative', 'active_gp')": 0.945,
+          "('frac_conservative', 'active_gp_np')": 1.0,
+          "('frac_conservative', 'random_cmh17')": 0.98,
+          "('frac_conservative', 'random_gp_np')": 0.995
+        }
+      }
+    }
+  }
+}
